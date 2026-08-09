@@ -1,0 +1,198 @@
+
+.po-page-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: #00e676;
+  margin: 0 0 10px;
+  margin-top: 30px;
+}
+
+.po-page-sub {
+  font-size: 14px;
+  color: #8294ad;
+  margin: 0 0 28px;
+}
+
+.po-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.po-kpi {
+  background: #131c30;
+  border: 1px solid #233252;
+  border-radius: 10px;
+  padding: 22px;
+  transition: border-color .2s, transform .12s;
+}
+
+.po-kpi:hover {
+  border-color: #2c3e66;
+  transform: translateY(-2px);
+}
+
+.po-kpi-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #8294ad;
+  margin: 0 0 12px;
+}
+
+.po-kpi-value {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 22px;
+  color: #e8f0fb;
+  margin: 0;
+}
+
+.po-kpi-value.po-yellow {
+  color: #ffd600;
+}
+
+.po-kpi-meta {
+  font-size: 12px;
+  color: #00e676;
+  margin: 10px 0 0;
+}
+
+.po-panel {
+  background: #131c30;
+  border: 1px solid #233252;
+  border-radius: 10px;
+  padding: 22px;
+  margin-bottom: 24px;
+}
+
+.po-panel-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #e8f0fb;
+  margin: 0 0 18px;
+}
+
+.po-engine-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #233252;
+}
+
+.po-engine-row:last-child {
+  border-bottom: none;
+}
+
+.po-engine-name {
+  font-size: 14px;
+  color: #e8f0fb;
+  font-weight: 500;
+}
+
+.po-engine-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.po-engine-bar {
+  width: 110px;
+  height: 8px;
+  background: #0b1220;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.po-engine-bar span {
+  display: block;
+  height: 100%;
+  background: #00e676;
+  border-radius: 99px;
+}
+
+.po-engine-pct {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: #8294ad;
+  min-width: 32px;
+  text-align: right;
+}
+
+.po-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.po-link {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #00e676;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.po-link:hover {
+  color: #ffd600;
+}
+
+.po-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid #233252;
+}
+
+.po-list-item:last-child {
+  border-bottom: none;
+}
+
+.po-list-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e8f0fb;
+  margin: 0;
+}
+
+.po-list-meta {
+  font-size: 12px;
+  color: #8294ad;
+  margin: 4px 0 0;
+}
+
+.po-badge {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  padding: 7px 11px;
+  border-radius: 99px;
+  border: 1px solid #00e676;
+  color: #00e676;
+  background: rgba(0, 230, 118, 0.12);
+}
+
+.po-badge.po-badge-y {
+  color: #ffd600;
+  border-color: #ffd600;
+  background: rgba(255, 214, 0, 0.1);
+}
+
+.po-badge.po-badge-r {
+  color: #ff5252;
+  border-color: #ff5252;
+  background: rgba(255, 82, 82, 0.1);
+}
+
+
+@media (max-width: 900px) {
+  .po-kpis {
+    grid-template-columns: 1fr;
+  }
+}

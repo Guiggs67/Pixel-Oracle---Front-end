@@ -1,0 +1,65 @@
+<div class="config-container">
+  <h1 class="po-page-title">▶ CONFIGURAÇÕES</h1>
+  <p class="po-page-sub">Gerencie suas informações da conta.</p>
+
+  <div class="po-panel">
+    <div class="config-section">
+      <h3 class="config-title">▶ DADOS DO PERFIL</h3>
+      
+      <div class="po-form-grid cols-2">
+        <div class="po-field">
+          <label class="po-label">NOME</label>
+          <input type="text" class="po-input" [(ngModel)]="usuario.nome" placeholder="Seu nome">
+        </div>
+
+        <div class="po-field">
+          <label class="po-label">E-MAIL</label>
+          <input type="email" class="po-input" [(ngModel)]="usuario.email" placeholder="seu@email.com" disabled>
+          <small class="po-field-help warning"> O e-mail não pode ser alterado</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="config-section">
+      <h3 class="config-title">▶ ALTERAR SENHA</h3>
+      
+      <div class="po-form-grid">
+        <div class="po-field">
+          <label class="po-label">SENHA ATUAL</label>
+          <input type="password" class="po-input" [(ngModel)]="senhaAtual" placeholder="Digite sua senha atual">
+          <div class="alerta" *ngIf="erroSenhaAtual" [class.erro]="erroSenhaAtual">
+            {{ erroSenhaAtual }}
+          </div>
+        </div>
+
+        <div class="po-form-grid cols-2">
+          <div class="po-field">
+            <label class="po-label">NOVA SENHA</label>
+            <input type="password" class="po-input" [(ngModel)]="novaSenha" placeholder="Nova senha">
+            <small class="po-field-help">Mínimo 6 caracteres</small>
+            <div class="alerta" *ngIf="erroNovaSenha" [class.erro]="erroNovaSenha">
+              {{ erroNovaSenha }}
+            </div>
+          </div>
+
+          <div class="po-field">
+            <label class="po-label">CONFIRMAR SENHA</label>
+            <input type="password" class="po-input" [(ngModel)]="confirmarSenha" placeholder="Confirme a nova senha">
+            <div class="alerta" *ngIf="erroConfirmarSenha" [class.erro]="erroConfirmarSenha">
+              {{ erroConfirmarSenha }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="po-actions">
+      <button class="po-btn" (click)="salvarAlteracoes()">▶ SALVAR ALTERAÇÕES</button>
+      <button class="po-btn po-btn-ghost" (click)="cancelar()">CANCELAR</button>
+    </div>
+
+    <div class="alerta-sucesso" *ngIf="mensagemSucesso">
+      {{ mensagemSucesso }}
+    </div>
+  </div>
+</div>

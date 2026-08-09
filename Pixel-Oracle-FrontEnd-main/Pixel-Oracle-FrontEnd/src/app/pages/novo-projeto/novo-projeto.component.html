@@ -1,0 +1,146 @@
+<div *ngIf="!resultado && !isLoading" class="form-container">
+  <h1 class="po-page-title">▶ NOVO PROJETO</h1>
+  <p class="po-page-sub">Preencha os dados para receber sua análise de IA.</p>
+
+  <div class="po-panel">
+    <div class="po-mensagem-erro" *ngIf="mensagemErro">
+      {{ mensagemErro }}
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="po-form-grid">
+        <div class="po-field">
+          <label class="po-label">NOME DO JOGO</label>
+          <input type="text" class="po-input" [(ngModel)]="projeto.nome" name="nome" placeholder="ex: Pixel Quest">
+        </div>
+
+        <div class="po-form-grid cols-2">
+          <div class="po-field">
+            <label class="po-label">GÊNERO</label>
+            <select class="po-select" [(ngModel)]="projeto.genero" name="genero">
+              <option *ngFor="let g of generos" [value]="g">{{ g }}</option>
+            </select>
+          </div>
+
+          <div class="po-field">
+            <label class="po-label">PLATAFORMA</label>
+            <select class="po-select" [(ngModel)]="projeto.plataforma" name="plataforma">
+              <option *ngFor="let p of plataformas" [value]="p">{{ p }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="po-field">
+          <label class="po-label">IDEIA DO JOGO</label>
+          <textarea class="po-textarea" [(ngModel)]="projeto.ideia" name="ideia" rows="5" 
+                    placeholder="Descreva o conceito, mecânicas principais, história..."></textarea>
+          <small class="po-field-help">Mínimo 20 caracteres. Seja detalhista!</small>
+        </div>
+
+        <div class="po-form-grid cols-3">
+          <div class="po-field">
+            <label class="po-label">ORÇAMENTO (R$)</label>
+            <input type="number" class="po-input" [(ngModel)]="projeto.orcamento" name="orcamento" placeholder="5000">
+          </div>
+
+          <div class="po-field">
+            <label class="po-label">TIME</label>
+            <input type="number" class="po-input" [(ngModel)]="projeto.time" name="time" placeholder="2">
+          </div>
+
+          <div class="po-field">
+            <label class="po-label">PRAZO (MESES)</label>
+            <input type="number" class="po-input" [(ngModel)]="projeto.prazo" name="prazo" placeholder="12">
+          </div>
+        </div>
+
+        <div class="po-actions">
+          <button type="submit" class="po-btn">▶ ANALISAR COM IA</button>
+          <button type="button" class="po-btn po-btn-ghost" routerLink="/dashboard">CANCELAR</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="loading-container">
+  <div class="po-panel loading-panel">
+    <div class="spinner"></div>
+    <p class="loading-message">🔮 CONSULTANDO O ORÁCULO...</p>
+    <p class="loading-sub">Analisando mercado, engine e viabilidade do projeto</p>
+    <button class="po-btn po-btn-ghost" style="margin-top: 20px;" (click)="cancelarAnalise()">
+      CANCELAR
+    </button>
+  </div>
+</div>
+
+<div *ngIf="resultado" class="resultado-container">
+  <div class="resultado-header" [style.borderColor]="resultado.corScore">
+    <div class="resultado-info">
+      <p class="resultado-label">▶ ANÁLISE CONCLUÍDA</p>
+      <h2 class="resultado-nome">{{ resultado.nome }}</h2>
+      <div class="resultado-tags">
+        <span class="tag">{{ resultado.genero }}</span>
+        <span class="tag">{{ resultado.plataforma }}</span>
+        <span class="tag">{{ resultado.time }} pessoa(s)</span>
+        <span class="tag">{{ resultado.prazo }} meses</span>
+      </div>
+    </div>
+    <div class="resultado-score" [style.borderColor]="resultado.corScore">
+      <span class="score-valor">{{ resultado.score }}%</span>
+      <span class="score-label">SCORE</span>
+    </div>
+  </div>
+
+  <div class="po-panel engine-card">
+    <div class="engine-icon">▶</div>
+    <div class="engine-info">
+      <p class="engine-label">ENGINE RECOMENDADA</p>
+      <p class="engine-nome">{{ resultado.engine }}</p>
+      <p class="engine-motivo">Melhor opção para jogos do gênero {{ resultado.genero }}</p>
+    </div>
+    <div class="engine-fit">FIT 89%</div>
+  </div>
+
+
+  <div class="po-panel">
+    <p class="po-panel-title">▶ RISCOS IDENTIFICADOS</p>
+    <div class="riscos-list">
+      <div *ngFor="let risco of resultado.riscos" class="risco-item">
+        <div class="risco-header">
+          <span class="risco-nome">{{ risco.nome }}</span>
+          <span class="risco-nivel" [class.alto]="risco.nivel === 'alto'" 
+                                       [class.medio]="risco.nivel === 'medio'"
+                                       [class.baixo]="risco.nivel === 'baixo'">
+            {{ risco.nivel | uppercase }}
+          </span>
+        </div>
+        <p class="risco-descricao">{{ risco.descricao }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="po-panel recomendacao-card">
+    <p class="recomendacao-titulo">▶ RECOMENDAÇÃO DO ORÁCULO</p>
+    <p class="recomendacao-texto">{{ resultado.recomendacao }}</p>
+  </div>
+
+  <div class="po-panel">
+    <p class="po-panel-title">▶ CASES DE SUCESSO SIMILARES</p>
+    <div class="cases-grid">
+      <div *ngFor="let caseItem of resultado.cases" class="case-card">
+        <p class="case-nome">{{ caseItem.nome }}</p>
+        <p class="case-dev">{{ caseItem.desenvolvedor }}</p>
+        <div class="case-meta">
+          <span class="case-receita">{{ caseItem.receita }}</span>
+          <span class="case-tempo">{{ caseItem.tempo }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="po-actions">
+    <button class="po-btn po-btn-ghost" (click)="resetarFormulario()">▶ NOVA ANÁLISE</button>
+    <button class="po-btn" routerLink="/dashboard">IR PARA DASHBOARD</button>
+  </div>
+</div>

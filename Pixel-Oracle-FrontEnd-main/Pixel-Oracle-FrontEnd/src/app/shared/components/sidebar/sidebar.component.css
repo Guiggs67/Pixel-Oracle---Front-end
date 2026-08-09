@@ -1,0 +1,138 @@
+.po-sidebar {
+  grid-area: sidebar;
+  background: #131c30; 
+  border-right: 1px solid #233252;
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.po-nav-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #8294ad;
+  padding: 6px 12px;
+  margin: 6px 0 8px;
+  text-transform: uppercase;
+}
+
+.po-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #c5d2e3;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .15s, color .15s;
+}
+
+.po-nav-item:hover {
+  color: #e8f0fb;
+  background: #1a2540;
+}
+
+.po-nav-item.is-active {
+  color: #00e676;
+  background: rgba(0, 230, 118, 0.12);
+  font-weight: 600;
+}
+
+.po-nav-item.is-active::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: #00e676;
+  border-radius: 0 3px 3px 0;
+}
+
+.po-nav-item .po-icon {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+
+.po-logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  margin-top: 20px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #ff5252;
+  background: rgba(255, 82, 82, 0.1);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+
+.po-logout-btn:hover {
+  background: rgba(255, 82, 82, 0.2);
+  color: #ff8a8a;
+}
+
+.po-plan-card {
+  margin-top: auto;
+  background: linear-gradient(160deg, #1a2540, #131c30);
+  border: 1px solid #233252;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.po-plan-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 7px;
+  letter-spacing: 2px;
+  color: #8294ad;
+  margin: 0 0 8px;
+}
+
+.po-plan-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #e8f0fb;
+  margin: 0 0 10px;
+}
+
+.po-plan-bar {
+  height: 6px;
+  background: #0b1220;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.po-plan-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #00e676, #ffd600);
+  border-radius: 99px;
+}
+
+.po-plan-meta {
+  font-size: 11px;
+  color: #8294ad;
+  margin: 8px 0 0;
+}

@@ -1,0 +1,512 @@
+/* src/app/pages/novo-projeto/novo-projeto.component.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.po-page-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: #00e676;
+  margin: 0 0 10px;
+}
+
+.po-page-sub {
+  font-size: 14px;
+  color: #8294ad;
+  margin: 0 0 28px;
+}
+
+.po-panel {
+  background: #131c30;
+  border: 1px solid #233252;
+  border-radius: 10px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.po-mensagem-sucesso {
+  background: rgba(0, 230, 118, 0.1);
+  border: 1px solid #00e676;
+  color: #00e676;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.po-mensagem-erro {
+  background: rgba(255, 82, 82, 0.1);
+  border: 1px solid #ff5252;
+  color: #ff8a8a;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+}
+
+.po-form-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.po-form-grid.cols-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.po-form-grid.cols-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+.po-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.po-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #8294ad;
+}
+
+.po-input, .po-select, .po-textarea {
+  background: #0b1220;
+  color: #e8f0fb;
+  border: 1px solid #233252;
+  border-radius: 6px;
+  padding: 12px 15px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  outline: none;
+  width: 100%;
+}
+
+.po-input:focus, .po-select:focus, .po-textarea:focus {
+  border-color: #00e676;
+  box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.15);
+}
+
+.po-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.po-field-help {
+  font-size: 11px;
+  color: #8294ad;
+  margin-top: 2px;
+}
+
+.po-input-group {
+  display: flex;
+  align-items: center;
+  background: #0b1220;
+  border: 1px solid #233252;
+  border-radius: 6px;
+}
+
+.po-input-group:focus-within {
+  border-color: #00e676;
+  box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.15);
+}
+
+.po-input-prefix {
+  padding: 0 12px;
+  color: #00e676;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.po-input-suffix {
+  padding: 0 12px;
+  color: #8294ad;
+  font-size: 12px;
+}
+
+.po-input-with-prefix {
+  border: none !important;
+  box-shadow: none !important;
+  padding-left: 0;
+}
+
+.po-input-group .po-input {
+  border: none;
+  background: transparent;
+  flex: 1;
+  padding: 12px 0;
+}
+
+.po-input-group .po-input:focus {
+  box-shadow: none;
+}
+
+.po-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.po-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 14px 24px;
+  background: #00e676;
+  color: #0b1220;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.po-btn:hover:not(:disabled) {
+  background: #00b85c;
+  transform: translateY(-2px);
+}
+
+.po-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.po-btn-ghost {
+  background: transparent;
+  color: #8294ad;
+  border: 1px solid #233252;
+}
+
+.po-btn-ghost:hover:not(:disabled) {
+  color: #e8f0fb;
+  border-color: #e8f0fb;
+  background: transparent;
+  transform: translateY(-2px);
+}
+
+.po-dica {
+  background: rgba(0, 230, 118, 0.05);
+  border-left: 3px solid #00e676;
+  padding: 16px 20px;
+  border-radius: 8px;
+}
+
+.po-dica-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: #00e676;
+  margin: 0 0 8px;
+}
+
+.po-dica-text {
+  font-size: 13px;
+  color: #8294ad;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Loading */
+.loading-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.loading-panel {
+  text-align: center;
+  padding: 60px 40px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(0, 230, 118, 0.2);
+  border-top-color: #00e676;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-message {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 12px;
+  color: #00e676;
+  margin: 0 0 10px;
+}
+
+.loading-sub {
+  font-size: 13px;
+  color: #8294ad;
+  margin: 0;
+}
+
+/* Resultado */
+.resultado-container {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.resultado-header {
+  background: linear-gradient(135deg, #1a2540, #131c30);
+  border: 1px solid;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.resultado-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: #00e676;
+  margin: 0 0 8px;
+}
+
+.resultado-nome {
+  font-size: 22px;
+  font-weight: 700;
+  color: #e8f0fb;
+  margin: 0 0 12px;
+}
+
+.resultado-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  padding: 5px 10px;
+  background: rgba(0, 230, 118, 0.1);
+  border: 1px solid #00e676;
+  border-radius: 20px;
+  color: #00e676;
+}
+
+.resultado-score {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.score-valor {
+  font-size: 24px;
+  font-weight: 700;
+  color: #e8f0fb;
+}
+
+.score-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #8294ad;
+  margin-top: 4px;
+}
+
+/* Engine Card */
+.engine-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.engine-icon {
+  width: 50px;
+  height: 50px;
+  background: rgba(0, 230, 118, 0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #00e676;
+}
+
+.engine-info {
+  flex: 1;
+}
+
+.engine-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #8294ad;
+  margin: 0 0 5px;
+}
+
+.engine-nome {
+  font-size: 18px;
+  font-weight: 700;
+  color: #e8f0fb;
+  margin: 0 0 5px;
+}
+
+.engine-motivo {
+  font-size: 12px;
+  color: #8294ad;
+  margin: 0;
+}
+
+.engine-fit {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  background: #00e676;
+  color: #0b1220;
+  padding: 8px 16px;
+  border-radius: 20px;
+}
+
+/* Riscos */
+.riscos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.risco-item {
+  border-bottom: 1px solid #233252;
+  padding-bottom: 12px;
+}
+
+.risco-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.risco-nome {
+  font-weight: 600;
+  color: #e8f0fb;
+}
+
+.risco-nivel {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+
+.risco-nivel.alto {
+  background: rgba(255, 82, 82, 0.2);
+  color: #ff5252;
+}
+
+.risco-nivel.medio {
+  background: rgba(255, 214, 0, 0.2);
+  color: #ffd600;
+}
+
+.risco-nivel.baixo {
+  background: rgba(0, 230, 118, 0.2);
+  color: #00e676;
+}
+
+.risco-descricao {
+  font-size: 12px;
+  color: #8294ad;
+  margin: 0;
+}
+
+/* Recomendação */
+.recomendacao-card {
+  background: rgba(0, 230, 118, 0.05);
+  border-left: 3px solid #00e676;
+}
+
+.recomendacao-titulo {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  color: #00e676;
+  margin: 0 0 12px;
+}
+
+.recomendacao-texto {
+  font-size: 14px;
+  color: #e8f0fb;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Cases */
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.case-card {
+  background: #1a2540;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.case-nome {
+  font-size: 15px;
+  font-weight: 600;
+  color: #e8f0fb;
+  margin: 0 0 4px;
+}
+
+.case-dev {
+  font-size: 12px;
+  color: #8294ad;
+  margin: 0 0 8px;
+}
+
+.case-meta {
+  display: flex;
+  gap: 12px;
+}
+
+.case-receita, .case-tempo {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  background: rgba(0, 230, 118, 0.1);
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: #00e676;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .resultado-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  
+  .cases-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .engine-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+

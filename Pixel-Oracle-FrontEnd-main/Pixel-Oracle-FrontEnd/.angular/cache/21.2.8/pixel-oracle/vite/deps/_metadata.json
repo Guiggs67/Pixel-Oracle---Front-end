@@ -1,0 +1,70 @@
+{
+  "hash": "955894d5",
+  "configHash": "8a3e95c5",
+  "lockfileHash": "8d98ae7f",
+  "browserHash": "f1155329",
+  "optimized": {
+    "@angular/common": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
+      "file": "@angular_common.js",
+      "fileHash": "37e98f7a",
+      "needsInterop": false
+    },
+    "@angular/common/http": {
+      "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
+      "file": "@angular_common_http.js",
+      "fileHash": "7b71ddb9",
+      "needsInterop": false
+    },
+    "@angular/core": {
+      "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
+      "file": "@angular_core.js",
+      "fileHash": "cd4a799a",
+      "needsInterop": false
+    },
+    "@angular/forms": {
+      "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
+      "file": "@angular_forms.js",
+      "fileHash": "c23e288a",
+      "needsInterop": false
+    },
+    "@angular/platform-browser": {
+      "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
+      "file": "@angular_platform-browser.js",
+      "fileHash": "e1d805e2",
+      "needsInterop": false
+    },
+    "@angular/router": {
+      "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
+      "file": "@angular_router.js",
+      "fileHash": "0676b91e",
+      "needsInterop": false
+    },
+    "rxjs/operators": {
+      "src": "../../../../../../node_modules/rxjs/dist/esm5/operators/index.js",
+      "file": "rxjs_operators.js",
+      "fileHash": "cf619be2",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-6GCTILG4": {
+      "file": "chunk-6GCTILG4.js"
+    },
+    "chunk-GTGPMNVB": {
+      "file": "chunk-GTGPMNVB.js"
+    },
+    "chunk-BFTAZWW7": {
+      "file": "chunk-BFTAZWW7.js"
+    },
+    "chunk-M6VBDJBW": {
+      "file": "chunk-M6VBDJBW.js"
+    },
+    "chunk-JDTNRYCR": {
+      "file": "chunk-JDTNRYCR.js"
+    },
+    "chunk-T2UPE7AW": {
+      "file": "chunk-T2UPE7AW.js"
+    }
+  }
+}

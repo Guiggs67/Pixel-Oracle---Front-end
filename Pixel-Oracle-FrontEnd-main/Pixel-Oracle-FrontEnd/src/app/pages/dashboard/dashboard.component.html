@@ -1,0 +1,51 @@
+<h1 class="po-page-title">▶ OLÁ, {{ userName }}</h1>
+<p class="po-page-sub">Aqui está o resumo dos seus projetos analisados pela IA.</p>
+
+<div class="po-kpis">
+  <div class="po-kpi">
+    <p class="po-kpi-label">ANÁLISES</p>
+    <p class="po-kpi-value">{{ kpis.analyses }}</p>
+    <p class="po-kpi-meta">{{ kpis.monthlyGrowth }} este mês</p>
+  </div>
+  
+  <div class="po-kpi">
+    <p class="po-kpi-label">SCORE MÉDIO</p>
+    <p class="po-kpi-value po-yellow">{{ kpis.avgScore }}%</p>
+    <p class="po-kpi-meta">acima da média</p>
+  </div>
+  
+  <div class="po-kpi">
+    <p class="po-kpi-label">MELHOR PROJETO</p>
+    <p class="po-kpi-value" style="font-size: 14px">{{ kpis.bestProject }}</p>
+    <p class="po-kpi-meta">score {{ kpis.bestScore }}%</p>
+  </div>
+</div>
+
+<div class="po-panel">
+  <p class="po-panel-title">▶ ENGINES QUE FORAM RECOMENDADAS</p>
+  
+  <div *ngFor="let engine of recommendedEngines" class="po-engine-row">
+    <span class="po-engine-name">{{ engine.name }}</span>
+    <div class="po-engine-score">
+      <div class="po-engine-bar">
+        <span [style.width]="engine.width"></span>
+      </div>
+      <span class="po-engine-pct">{{ engine.percentage }}%</span>
+    </div>
+  </div>
+</div>
+
+<div class="po-panel">
+  <div class="po-section-head">
+    <p class="po-panel-title" style="margin: 0">▶ ÚLTIMAS ANÁLISES</p>
+    <a class="po-link" routerLink="/historico">VER TODAS →</a>
+  </div>
+
+  <div *ngFor="let analysis of recentAnalyses" class="po-list-item">
+    <div>
+      <p class="po-list-name">{{ analysis.name }}</p>
+      <p class="po-list-meta">{{ analysis.genre }} · {{ analysis.engine }} · {{ analysis.date }}</p>
+    </div>
+    <span [class]="analysis.badgeClass">{{ analysis.score }}%</span>
+  </div>
+</div>

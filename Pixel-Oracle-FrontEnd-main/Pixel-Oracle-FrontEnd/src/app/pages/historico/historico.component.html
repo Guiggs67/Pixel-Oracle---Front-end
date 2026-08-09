@@ -1,0 +1,23 @@
+<h1 class="po-page-title">▶ HISTÓRICO</h1>
+<p class="po-page-sub">Todas as análises realizadas na plataforma.</p>
+
+<div class="po-history" *ngIf="historico.length > 0">
+  <div *ngFor="let item of historico" class="po-history-card" (click)="verDetalhes(item.id)">
+    <div class="po-history-row">
+      <div>
+        <p class="po-list-name">{{ item.nome }}</p>
+        <p class="po-list-meta">{{ item.genero }} · {{ item.engine }} recomendada</p>
+        <div class="po-history-tags">
+          <span [class]="item.badgeScore">SCORE {{ item.score }}%</span>
+          <span [class]="item.badgeRisco">RISCO {{ item.risco }}</span>
+        </div>
+      </div>
+      <span class="po-history-date">{{ item.data }}</span>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="historico.length === 0" class="po-empty-state">
+  <p>📭 Nenhuma análise encontrada.</p>
+  <a routerLink="/novo-projeto" class="po-link">▶ CRIAR PRIMEIRA ANÁLISE</a>
+</div>

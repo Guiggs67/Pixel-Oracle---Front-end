@@ -1,0 +1,19 @@
+<header class="po-topbar">
+  <a routerLink="/dashboard" class="nav-logo">
+    <img src="assets/images/logo-pixel-oracle.png" alt="PixelOracle" class="logo-nav">
+  </a>
+  <div class="po-topbar-right">
+   
+    <div class="po-user" (click)="toggleUserMenu()">
+      <div class="po-user-info">
+        <p class="po-user-name">{{ userName }}</p>
+      </div>
+      <div class="po-avatar">{{ userInitials }}</div>
+    </div>
+    <div class="po-user-dropdown" *ngIf="showUserMenu">
+      <a routerLink="/config">⚙ Configurações</a>
+      <hr>
+      <a routerLink="/" (click)="logout()" style="color: #ff5252; cursor: pointer;">🚪 Sair</a>
+    </div>
+  </div>
+</header>

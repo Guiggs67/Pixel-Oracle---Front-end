@@ -1,0 +1,109 @@
+  <div class="po-bg"></div>
+  <div class="po-grid"></div>
+  <div class="po-scanlines"></div>
+
+  <nav>
+    <a href="#" class="nav-logo">
+      <img src="assets/images/logo-pixel-oracle.png" alt="PixelOracle" class="logo-nav">
+    </a>
+    
+    <div class="nav-buttons">
+      <button class="btn-nav btn-nav-outline" routerLink="/">◀ VOLTAR</button>
+    </div>
+  </nav>
+
+  <main class="po-main">
+    <section class="po-card">
+      
+      <div class="po-card-corner tl"></div>
+      <div class="po-card-corner tr"></div>
+      <div class="po-card-corner bl"></div>
+      <div class="po-card-corner br"></div>
+
+      <h1 class="po-title">
+        CRIAR CONTA<span class="po-cursor">_</span>
+      </h1>
+      <p class="po-sub">
+        Crie seu perfil de dev e libere a análise de IA.
+      </p>
+
+      <form class="po-form" [formGroup]="cadastroForm" (ngSubmit)="onSubmit()" novalidate>
+      
+        <label class="po-field">
+          <span class="po-label">NOME DE DEV</span>
+          <input 
+            type="text" 
+            formControlName="nome"
+            placeholder="player_one" 
+            autocomplete="name" 
+            maxlength="60" />
+          <small class="po-field-help" *ngIf="cadastroForm.get('nome')?.hasError('minlength') && cadastroForm.get('nome')?.touched">
+            Mínimo de 2 caracteres
+          </small>
+        </label>
+
+        <label class="po-field">
+          <span class="po-label">E-MAIL</span>
+          <input 
+            type="email" 
+            formControlName="email"
+            placeholder="dev@indie.br" 
+            autocomplete="email" 
+            maxlength="120" />
+          <small class="po-field-help" *ngIf="cadastroForm.get('email')?.hasError('email') && cadastroForm.get('email')?.touched">
+            Insira um e-mail válido
+          </small>
+        </label>
+
+        <label class="po-field">
+          <span class="po-label">SENHA</span>
+          <input 
+            type="password" 
+            formControlName="senha"
+            placeholder="••••••••" 
+            autocomplete="new-password" 
+            maxlength="120" />
+          <small class="po-field-help" *ngIf="cadastroForm.get('senha')?.hasError('minlength') && cadastroForm.get('senha')?.touched">
+            A senha precisa ter ao menos 6 caracteres
+          </small>
+        </label>
+
+        <label class="po-field">
+          <span class="po-label">CONFIRMAR SENHA</span>
+          <input 
+            type="password" 
+            formControlName="confirmarSenha"
+            placeholder="••••••••" 
+            autocomplete="new-password" 
+            maxlength="120" />
+          <small class="po-field-help" *ngIf="cadastroForm.hasError('senhasDiferentes') && cadastroForm.get('confirmarSenha')?.touched">
+            As senhas não coincidem
+          </small>
+        </label>
+
+        <label class="po-checkbox">
+  <input
+    type="checkbox"
+    formControlName="aceitaTermos"
+  />
+
+  <span>
+    Aceito os termos de uso
+  </span>
+</label>
+
+        <div class="po-error" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <button type="submit" class="po-btn-primary" [disabled]="isLoading">
+          {{ isLoading ? 'CARREGANDO...' : '▶ CRIAR CONTA' }}
+        </button>
+      </form>
+
+      <p class="po-foot">
+        Já tem conta?
+        <a routerLink="/login" class="po-link">Fazer login</a>
+      </p>
+    </section>
+  </main>
